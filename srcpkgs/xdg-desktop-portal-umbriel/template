@@ -3,23 +3,26 @@
 # Version is 0.0.<commit date> (no "+": GitHub renames release assets with
 # special characters) so a future real 0.1.0 release still sorts as newer.
 pkgname=xdg-desktop-portal-umbriel
-version=0.0.20261117
+version=0.0.20261201
 revision=1
-_commit=baa83d0d8ce77187712fa4bf6912b8df75b0c724
+_commit=f3803323d16fb61b64784444e7c97047c50cd718
 build_style=meson
-# picker: GTK4 share-picker dialog for choosing a screen/window
-configure_args="--buildtype=release -Dtests=false -Dpicker=enabled"
+# picker: share-picker dialog for choosing a screen/window, built on the
+# noctalia-ui copy bundled in lib/ (upstream dropped GTK4; option is boolean)
+configure_args="--buildtype=release -Dtests=false -Dpicker=true"
 hostmakedepends="pkg-config wayland-devel"
+# libei is only needed for the tests, which are disabled.
 makedepends="sdbus-c++-devel pipewire-devel wayland-devel wayland-protocols
- libdrm-devel libgbm-devel cairo-devel tomlplusplus-devel json-c++ gtk4-devel
- libei-devel"
+ libdrm-devel libgbm-devel cairo-devel tomlplusplus-devel json-c++
+ libglvnd-devel freetype-devel fontconfig-devel pango-devel harfbuzz-devel
+ libxkbcommon-devel glib-devel stb"
 depends="xdg-desktop-portal pipewire"
 short_desc="Screencast and screenshot xdg-desktop-portal backend for Umbriel"
 maintainer="cwillsey06 <cwillsey06@users.noreply.github.com>"
 license="MIT"
 homepage="https://github.com/noctalia-dev/xdg-desktop-portal-umbriel"
 distfiles="https://github.com/noctalia-dev/xdg-desktop-portal-umbriel/archive/${_commit}.tar.gz"
-checksum=96eaf201476aae521e6b1eb9785adcb000856faa4b366c8d321dd5efd75cd7e9
+checksum=4da09d7d5b1cb77ad31bc218284bb0d2b48f295003d2cb50c85217b6be972c50
 
 post_install() {
 	rm -rf ${DESTDIR}/usr/lib/systemd
