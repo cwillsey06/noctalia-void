@@ -1,7 +1,7 @@
 # Template file for 'noctalia'
 pkgname=noctalia
-version=5.6.0
-revision=2
+version=5.7.0
+revision=1
 archs="x86_64* aarch64*"
 build_style=meson
 # Upstream wants a release build: 'plain' turns on _GLIBCXX_ASSERTIONS, which
@@ -24,7 +24,7 @@ license="MIT, Apache-2.0"
 homepage="https://github.com/noctalia-dev/noctalia"
 changelog="https://github.com/noctalia-dev/noctalia/releases"
 distfiles="https://github.com/noctalia-dev/noctalia/archive/v${version}.tar.gz"
-checksum=c2f0fcc30bae289ecc39ab495ae68120c5882902371cde14f4f08b8bf14210a1
+checksum=994d8c33051bc7abac63196e308ea668210d87cf41d7f4bbc408d5d371e37457
 
 # jemalloc is glibc-only upstream
 if [ "$XBPS_TARGET_LIBC" = glibc ]; then
